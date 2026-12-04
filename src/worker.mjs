@@ -2,7 +2,8 @@
 // tested end-to-end locally with mocked bindings; this file only adapts the
 // Workers platform types). Deploys only under an approved stage application.
 
-import { WorkflowEntrypoint, NonRetryableError } from 'cloudflare:workers';
+import { WorkflowEntrypoint } from 'cloudflare:workers';
+import { NonRetryableError } from 'cloudflare:workflows';
 import { runWorkflowJob, runScheduled, StepHalt } from './lib/runtime.mjs';
 
 // Convert lib-level StepHalt into platform semantics (022do W3):
