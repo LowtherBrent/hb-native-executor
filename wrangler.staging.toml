@@ -1,0 +1,43 @@
+# Staging deployment config for hb-native-executor (S3', Workers Builds).
+# Filled from S2a' results (2026-11-29). Staging and production are SEPARATE
+# deployments (design v2 §7.1): no shared bindings, no runtime target switching.
+name = "hb-native-executor-staging"
+main = "src/worker.mjs"
+compatibility_date = "2026-11-29"
+
+[triggers]
+crons = ["*/5 * * * *"] # Poller + Exporter sweep (params.mjs POLL_INTERVAL_MINUTES)
+
+[[d1_databases]]
+binding = "JOB_DB"
+database_name = "beacon-jobs-staging"
+database_id = "8f74d995-bca4-4883-908a-06f14b4a5669"
+
+[[d1_databases]]
+binding = "TARGET_DB"
+database_name = "beacon-staging-target"
+database_id = "ca0b061e-a880-469b-9864-e00aedc2114c"
+
+[[r2_buckets]]
+binding = "INBOX"
+bucket_name = "beacon-executor-inbox-staging"
+
+[[r2_buckets]]
+binding = "ARCHIVE"
+bucket_name = "beacon-executor-archive-staging"
+
+[[workflows]]
+binding = "EXECUTOR_WORKFLOW"
+name = "hb-executor-staging"
+class_name = "ExecutorWorkflow"
+
+[vars]
+DEPLOYMENT_JSON = '{"environment":"staging","targetDatabaseId":"ca0b061e-a880-469b-9864-e00aedc2114c","identityName":"beacon-staging-target","bindingFingerprint":"ARCHIVE,EXECUTOR_WORKFLOW,INBOX,JOB_DB,TARGET_DB","deployedCodeSha":"1f36ef9e54f255abd72bbedc68e7ab4e1db539e34eb6e1d529a8a07ff1d8b735","accountId":"65bbd9f97c3b94e5a5ffbbb82884f45a","workflowName":"hb-executor-staging"}'
+# Staging-only fault injection (design R3 fix): a plain VARIABLE, never a
+# binding, and it must NOT exist in the production deployment; the G2
+# startup check enforces that.
+# FAULT_INJECT = "enabled"
+
+# Secrets (set by Brent in console, never in this file):
+#   APPROVED_MANIFEST_SHA256  (Q1 independent anchor)
+#   CF_WORKFLOWS_READ_TOKEN   (Exporter, Decision D1 A' — deferred to S4')
