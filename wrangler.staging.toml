@@ -32,7 +32,7 @@ name = "hb-executor-staging"
 class_name = "ExecutorWorkflow"
 
 [vars]
-DEPLOYMENT_JSON = '{"environment":"staging","targetDatabaseId":"ca0b061e-a880-469b-9864-e00aedc2114c","identityName":"beacon-staging-target","bindingFingerprint":"ARCHIVE,EXECUTOR_WORKFLOW,INBOX,JOB_DB,TARGET_DB","deployedCodeSha":"1f36ef9e54f255abd72bbedc68e7ab4e1db539e34eb6e1d529a8a07ff1d8b735","accountId":"65bbd9f97c3b94e5a5ffbbb82884f45a","workflowName":"hb-executor-staging"}'
+DEPLOYMENT_JSON = '{"environment":"staging","targetDatabaseId":"ca0b061e-a880-469b-9864-e00aedc2114c","identityName":"beacon-staging-target","bindingFingerprint":"ARCHIVE,EXECUTOR_WORKFLOW,INBOX,JOB_DB,TARGET_DB","deployedCodeSha":"7c3570b6ec1ebb2a1c5d8daad17fc97ab11f3529271fc94a8a2155e27d7f7cfe","accountId":"65bbd9f97c3b94e5a5ffbbb82884f45a","workflowName":"hb-executor-staging"}'
 # Staging-only fault injection (design R3 fix): a plain VARIABLE, never a
 # binding, and it must NOT exist in the production deployment; the G2
 # startup check enforces that.
