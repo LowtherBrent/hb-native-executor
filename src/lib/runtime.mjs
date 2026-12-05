@@ -110,8 +110,8 @@ export async function runWorkflowJob(env, step, payload) {
 
   for (const b of manifest.batches) {
     await step.do(`batch-${b.batch_id}`, {
-      retries: { limit: PARAMS.STEP_RETRY_LIMIT, delay: `${PARAMS.STEP_RETRY_DELAY_SECONDS}s`, backoff: 'exponential' },
-      timeout: `${PARAMS.STEP_TIMEOUT_SECONDS}s`,
+      retries: { limit: PARAMS.STEP_RETRY_LIMIT, delay: PARAMS.STEP_RETRY_DELAY_SECONDS * 1000, backoff: 'exponential' },
+      timeout: PARAMS.STEP_TIMEOUT_SECONDS * 1000,
     }, async () => {
       const obj = await env.INBOX.get(`inbox/${manifestId}/${b.file}`);
       if (!obj) throw new StepHalt('BATCH_FILE_NOT_FOUND', false);
